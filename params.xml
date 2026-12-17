@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="gb2312"?>
+<Schema>
+    <Groups>
+        <Group> 
+            <ID>sys_G0</ID>
+            <Title>Access Settings</Title> 
+            <Order>1</Order> 
+            <Description/>
+        </Group> 
+    </Groups>
+    <!-- Files Definition --> 
+    <Files>
+        <File> 
+            <ID>sys_F1</ID>
+            <FileName>access_param.p</FileName>
+            <Description/> 
+        </File>
+    </Files>
+    <!-- Parameter Definition --> 
+    <Parameters>
+        <Header>
+            <Title>Access Parameters</Title> 
+            <DisplayStyle>foldable</DisplayStyle> 
+            <DefaultStyle>open</DefaultStyle> 
+            <Display>true</Display>
+            <Parameter>
+                <Type>single</Type>
+                <InputType>text</InputType>
+                <DataType>String</DataType> 
+                <PID>sys.param.terminalSerialNumber</PID>
+                <Title>Terminal Serial Number</Title> 
+                <Length>20</Length>
+                <Required>true</Required> 
+                <Readonly>false</Readonly> 
+                <Defaultvalue></Defaultvalue>
+                <Description>Serial number of the terminal</Description> 
+                <Display>true</Display> 
+                <GroupID>sys_G0</GroupID> 
+                <FileID>sys_F1</FileID>
+            </Parameter> 
+            <Parameter>
+                <Type>single</Type> 
+                <InputType>text</InputType> 
+                <DataType>Boolean</DataType> 
+                <PID>sys.param.serviceEnabled</PID>
+                <Title>Service Enabled</Title> 
+                <Length>5</Length> 
+                <Required>true</Required> 
+                <Readonly>false</Readonly> 
+                <Defaultvalue>true</Defaultvalue>
+                <Description>Enable or disable the service</Description> 
+                <Display>true</Display> 
+                <GroupID>sys_G0</GroupID> 
+                <FileID>sys_F1</FileID>
+            </Parameter> 
+            <Parameter>
+                <Type>single</Type> 
+                <InputType>password</InputType> 
+                <DataType>String</DataType> 
+                <PID>sys.param.apiSecret</PID>
+                <Title>API Secret</Title> 
+                <Length>40</Length> 
+                <Required>true</Required> 
+                <Readonly>false</Readonly> 
+                <Defaultvalue></Defaultvalue>
+                <Description>Secret key for API access</Description> 
+                <Display>true</Display> 
+                <GroupID>sys_G0</GroupID> 
+                <FileID>sys_F1</FileID>
+            </Parameter>
+            <Parameter>
+                <Type>single</Type>
+                <InputType>text</InputType>
+                <DataType>String</DataType> 
+                <PID>sys.param.imageUrl</PID>
+                <Title>Terminal Logo Url</Title> 
+                <Length>40</Length>
+                <Required>false</Required> 
+                <Readonly>false</Readonly> 
+                <Defaultvalue></Defaultvalue>
+                <Description>Logo displayed on the terminal</Description> 
+                <Display>true</Display> 
+                <GroupID>sys_G0</GroupID> 
+                <FileID>sys_F1</FileID>
+            </Parameter>
+            <Parameter>
+                <Type>single</Type> 
+                <InputType>text</InputType> 
+                <DataType>Boolean</DataType> 
+                <PID>sys.param.silent</PID>
+                <Title>Silent Mode</Title> 
+                <Length>5</Length> 
+                <Required>true</Required> 
+                <Readonly>false</Readonly> 
+                <Defaultvalue>true</Defaultvalue>
+                <Description>Hide service in background</Description> 
+                <Display>true</Display> 
+                <GroupID>sys_G0</GroupID> 
+                <FileID>sys_F1</FileID>
+            </Parameter>
+            <Parameter>
+                <Type>single</Type>
+                <InputType>text</InputType>
+                <DataType>String</DataType> 
+                <PID>sys.param.webUrl</PID>
+                <Title>Terminal Web Url</Title> 
+                <Length>40</Length>
+                <Required>false</Required> 
+                <Readonly>false</Readonly> 
+                <Defaultvalue></Defaultvalue>
+                <Description>WebAPP displayed on the terminal</Description> 
+                <Display>true</Display> 
+                <GroupID>sys_G0</GroupID> 
+                <FileID>sys_F1</FileID>
+            </Parameter>
+        </Header>
+    </Parameters>
+</Schema>

@@ -1,0 +1,713 @@
+{
+	"info": {
+		"_postman_id": "a9faa395-bbeb-44b4-96c0-10e0ad314d96",
+		"name": "PayX CloudLink v1 Production",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "42890950",
+		"_collection_link": "https://team66-4365.postman.co/workspace/My-Workspace~e944ff56-47c9-4c26-8c23-17e4b88bd3d4/collection/42890950-a9faa395-bbeb-44b4-96c0-10e0ad314d96?action=share&source=collection_link&creator=42890950"
+	},
+	"item": [
+		{
+			"name": "RKI",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}}, \"id\":\"1\", \"pass\":\"1\", \"merchant\": \"1\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/rki"
+			},
+			"response": []
+		},
+		{
+			"name": "Payment",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"transId\":\"b3580ea85be9\", \"amount\":\"100\", \"surcharge\":\"0\", \"merchant\":\"1\", \"audio\": true}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/payment"
+			},
+			"response": []
+		},
+		{
+			"name": "Cancel",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"transId\":\"test123\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/cancel"
+			},
+			"response": []
+		},
+		{
+			"name": "Refund",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"transId\":\"test123\", \"amount\":\"1\",\"merchant\": \"1\", \"audio\": true}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/refund"
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}}, \"merchant\": \"1\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/login"
+			},
+			"response": []
+		},
+		{
+			"name": "Terminal Data",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}}}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/getTerminalData"
+			},
+			"response": []
+		},
+		{
+			"name": "Persistent",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"showMenu\": false, \"manualPayments\": true, \"merchantRemap\": {\"1\": \"Person A\", \"2\": \"Person B\"}}\r\n// {\"serialNumber\":\"1760371303\",\"showMenu\": true}\r\n// {\"serialNumber\":\"1760371303\",\"manualPayments\": true}\r\n// {\"serialNumber\":\"1760371303\",\"merchantRemap\": {\"1\": \"Person 1\", \"2\": \"Person 2\"}}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/persistent"
+			},
+			"response": []
+		},
+		{
+			"name": "Print Data",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}}, \"printData\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n  <meta charset=\\\"UTF-8\\\" />\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\n  <title>Receipt</title>\\n  <style>\\n    body {\\n      font-family: 'Courier New', monospace;\\n      padding: 20px;\\n      background: #f5f5f5;\\n      font-size: 20px;\\n    }\\n    .receipt {\\n      background: #fff;\\n      padding: 24px;\\n      max-width: 400px;\\n      margin: 0 auto;\\n      border: 1px solid #ddd;\\n      box-shadow: 0 0 10px rgba(0,0,0,0.1);\\n    }\\n    .receipt-header,\\n    .receipt-footer {\\n      text-align: center;\\n    }\\n    .receipt h2 {\\n      margin: 0;\\n      font-size: 28px;\\n    }\\n    .items {\\n      margin-top: 24px;\\n      width: 100%;\\n    }\\n    .item {\\n      display: flex;\\n      justify-content: space-between;\\n      margin-bottom: 10px;\\n      font-size: 22px;\\n    }\\n    .total {\\n      border-top: 2px dashed #000;\\n      margin-top: 14px;\\n      padding-top: 14px;\\n      font-weight: bold;\\n      font-size: 24px;\\n    }\\n    .receipt-footer p {\\n      font-size: 20px;\\n      margin-top: 20px;\\n    }\\n  </style>\\n</head>\\n<body>\\n  <div class=\\\"receipt\\\">\\n    <div class=\\\"receipt-header\\\">\\n      <h2>Store Name</h2>\\n      <p>123 Receipt Lane<br/>City, Country</p>\\n      <p>Date: 2025-05-09</p>\\n    </div>\\n\\n    <div class=\\\"items\\\">\\n      <div class=\\\"item\\\"><span>Item 1</span><span>$10.00</span></div>\\n      <div class=\\\"item\\\"><span>Item 2</span><span>$5.50</span></div>\\n      <div class=\\\"item\\\"><span>Item 3</span><span>$3.25</span></div>\\n      <div class=\\\"total item\\\"><span>Total</span><span>$18.75</span></div>\\n    </div>\\n\\n    <div class=\\\"receipt-footer\\\">\\n      <p>Thank you for your purchase!</p>\\n    </div>\\n  </div>\\n</body>\\n</html>\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/print"
+			},
+			"response": []
+		},
+		{
+			"name": "Merchant List",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}}}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/merchantList"
+			},
+			"response": []
+		},
+		{
+			"name": "Query Transaction",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"transId\":\"b3580ea85be8\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/querytransaction"
+			},
+			"response": []
+		},
+		{
+			"name": "Email Data",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"transId\":\"b3580ea85be9\",\"emailAdr\":\"lewiscandler91@gmail.com\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/email"
+			},
+			"response": []
+		},
+		{
+			"name": "Accept Signature",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"transId\":\"b3580ea85be9\", \"audio\": true}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/acceptsignature"
+			},
+			"response": []
+		},
+		{
+			"name": "Decline Signature",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const apiKey = pm.globals.get(\"apikey\");\r",
+							"\r",
+							"// Build dynamic secret\r",
+							"const now = new Date();\r",
+							"const timestamp = `${now.toISOString().split('T')[0]}-${now.getUTCHours().toString().padStart(2, '0')}`;\r",
+							"\r",
+							"// Pad key and IV to match Dart logic\r",
+							"const key = CryptoJS.enc.Utf8.parse(timestamp.padEnd(32, '0'));\r",
+							"const iv = CryptoJS.enc.Utf8.parse(timestamp.padEnd(16, '0'));\r",
+							"\r",
+							"// Encrypt using AES-256-CBC with PKCS7 padding\r",
+							"const encrypted = CryptoJS.AES.encrypt(apiKey, key, {\r",
+							"    iv: iv,\r",
+							"    mode: CryptoJS.mode.CBC,\r",
+							"    padding: CryptoJS.pad.Pkcs7\r",
+							"});\r",
+							"\r",
+							"// Save as base64 string (matches Dart's encrypted.base64)\r",
+							"pm.globals.set(\"encrypted_token\", encrypted.ciphertext.toString(CryptoJS.enc.Base64));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{encrypted_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"serialNumber\":{{serialNumber}},\"transId\":\"b3580ea85be9\", \"audio\": true}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://prod.v1.payx.nz/declinesignature"
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+  "projects": {
+    "default": "cloudlink-3e82e"
+  },
+  "targets": {
+    "cloudlink-3e82e": {
+      "hosting": {
+        "cloudlink-3e82e": [
+          "cloudlink-3e82e"
+        ],
+        "cloudlink-heartbeat-api": [
+          "cloudlink-heartbeat-api"
+        ],
+        "cloudlink-uat": [
+          "cloudlink-uat"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

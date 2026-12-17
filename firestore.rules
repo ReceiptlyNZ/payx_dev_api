@@ -1,0 +1,230 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+  
+  
+  
+  
+      // Helper function to check if user has Owner role
+    function isOwner() {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Owner';
+    }
+    
+    // Helper function to check if user has Provider role
+    function isProvider() {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Provider';
+    }
+    
+    function getUserProviders() {
+      return get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.get('providers', []);
+    }
+    
+    // Helper function to check if provider ID is in user's providers list
+    function hasAccessToProvider(providerId) {
+      return request.auth != null && 
+             providerId in get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.providers;
+    }
+    
+    // Helper function to check if user has Merchant role
+    function isMerchant() {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Merchant';
+    }
+    
+    // Helper function to check if merchant is approved
+    function isMerchantApproved() {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Merchant' &&
+             get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.approved == true;
+    }
+    
+    // Helper function to check if terminal belongs to merchant
+    function isMerchantTerminal(terminalId) {
+      return request.auth != null && 
+             get(/databases/$(database)/documents/Terminals/$(terminalId)).data.merchantId == request.auth.uid;
+    }
+    
+    // Helper function to check if user can access a merchant
+    function hasAccessToMerchant(merchantUserId) {
+      let merchant = get(/databases/$(database)/documents/Users/$(merchantUserId)).data;
+      let userProviders = get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.providers;
+      return merchant.providerId in userProviders;
+    }
+    
+    // Helper function to check if Provider has access to a terminal
+    function providerHasAccessToTerminal(terminalId) {
+      let terminal = get(/databases/$(database)/documents/Terminals/$(terminalId)).data;
+      // Terminal must have a merchantId
+      return terminal.merchantId != null && hasAccessToMerchant(terminal.merchantId);
+    }
+  
+  
+  
+  
+  
+    // match /{document=**} {
+      // This rule allows anyone with your database reference to view, edit,
+      // and delete all data in your database. It is useful for getting
+      // started, but it is configured to expire after 30 days because it
+      // leaves your app open to attackers. At that time, all client
+      // requests to your database will be denied.
+      //
+      // Make sure to write security rules for your app before that time, or
+      // else all client requests to your database will be denied until you
+      // update your rules.
+      // allow read, write: if request.time < timestamp.date(2025, 4, 4);
+      match /Users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow read, write, delete, create: if isOwner();
+      
+      
+      allow update: if request.auth != null && 
+                request.auth.uid == userId &&
+                request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(['twoFactorSecret', 'is2FAEnabled']);
+      
+        // Providers can read Merchant users (needed for line 145-147)
+  allow read: if isProvider() && 
+                 get(/databases/$(database)/documents/Users/$(userId)).data.role == 'Merchant';
+  
+      
+      allow delete: if false; // Prevents Users from deleting their own document
+     }
+     // }
+     
+     
+// match /Terminals/{terminalId} {
+//   allow read: if request.auth != null &&
+//   request.auth.uid in get(/databases/$(database)/documents/Providers/$(request.auth.uid)).data.staff &&
+//     // Ensure that the terminal's key exists in the provider's keys array
+//     get(/databases/$(database)/documents/Terminals/$(terminalId)).data.key in get(/databases/$(database)/documents/Providers/$(request.auth.uid)).data.keys;
+// }
+     
+     
+         // TerminalReports collection - monthly terminal service reports
+    match /TerminalReports/{reportId} {
+      // Only Owners can read terminal reports
+      allow read: if isOwner();
+      }
+      
+       
+      //   match /OCPILocationMappings/{reportId} {
+      // // Only Owners can read terminal reports
+      // allow read: if true;
+      // }
+      
+          match /OCPILocationData/{reportId} {
+      // Only Owners can read terminal reports
+      allow read: if true;
+      }
+      
+        match /OCPIActiveSessions/{reportId} {
+      // Only Owners can read terminal reports
+      allow read: if true;
+      }
+      
+      match /OCPISessionRequests/{document=**} {
+      allow create: if !exists(/databases/$(database)/documents/Terminals/$(document)) &&
+              request.resource.data.hbai == "gfdhdfgnh65748inetrddsv7654eghdh";
+      }
+      
+        match /OCPIStopRequests/{document=**} {
+      allow create: if !exists(/databases/$(database)/documents/Terminals/$(document)) &&
+              request.resource.data.hbai == "gfdhdfgnh65748inetrddsv7654eghdh";
+      }
+       
+     
+    // Match all documents in the Terminals collection
+    match /Terminals/{document=**} {
+
+      // Allow create if the document doesn't exist and only if the data matches a condition
+      allow create: if !exists(/databases/$(database)/documents/Terminals/$(document)) &&
+              request.resource.data.hbai == "gfdhdfgnh65748inetrddsv7654eghdh";
+
+     // Allow update only if the document exists and the key matches
+      allow update: if exists(/databases/$(database)/documents/Terminals/$(document)) &&
+        get(/databases/$(database)/documents/Terminals/$(document)).data.key != null &&
+        get(/databases/$(database)/documents/Terminals/$(document)).data.key == request.resource.data.key || request.auth != null && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Owner';
+
+
+      // Allow read: If the clientId matches the document's clientId (no authentication required)
+      allow read: if true;
+
+      // Allow delete: Prevent Users from deleting the document only if the user has 'Owner' role
+      allow delete: if request.auth != null && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Owner';
+
+
+      // Allow delete: Prevent Users from deleting the document
+      allow delete: if false; // This prevents Users from deleting their own document
+      
+
+  
+    }
+    
+    match /Providers/{providerId} {
+      // Allow read and write access only if the user has 'Owner' role
+      // allow read: if request.auth != null && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Owner'
+      // || request.auth != null && get(/databases/$(database)/documents/Terminals/$(providerId)).data.staff.hasAny(request.auth.uid);
+      
+        // Owners can do everything
+  allow read, write, create, delete: if isOwner();
+      
+      allow read: if request.auth != null;  // ← Test with this
+
+      // allow read: if isProvider();
+      
+      // allow create, write: if request.auth != null && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Owner'
+    }
+
+  // Updated Transactions subcollection rules
+    match /Terminals/{terminalId}/Transactions/{transactionId} {
+      // Allow create/write for transactions if:
+      // 1. The parent terminal document exists
+      // 2. Either:
+      //    a) No authentication required (for PAX terminal direct writes), OR
+      //    b) Authenticated user with Owner role
+      allow create, write: if exists(/databases/$(database)/documents/Terminals/$(terminalId)) &&
+        (
+          // Option A: No auth required (for terminal direct access)
+          request.auth == null ||
+          // Option B: Authenticated user with Owner role
+          (request.auth != null && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Owner')
+        );
+
+      // Allow read access similar to parent terminal
+      allow read: if exists(/databases/$(database)/documents/Terminals/$(terminalId));
+      
+      // Prevent deletion
+      allow delete: if request.auth != null && get(/databases/$(database)/documents/Users/$(request.auth.uid)).data.role == 'Owner';
+    }
+
+
+
+
+    
+    match /Terminals/{terminalId}/Transactions/{document=**} {
+    allow create: if exists(/databases/$(database)/documents/Terminals/$(terminalId)) &&
+                  get(/databases/$(database)/documents/Terminals/$(terminalId)).data.key == request.resource.data.key;
+    allow read, write: if false; // You can allow specific users to read/write if needed
+}
+    
+// match /Terminals/{terminalId}/Transactions/{document=**} {
+  
+//     // Allow create if:
+//     // 1. The request contains the expected `hbai` value.
+//     // 2. The terminal document exists.
+//     // 3. The `key` field in the terminal document matches the request.
+//     allow read, write, create: if request.resource.data.hbai == "gfdhdfgnh65748inetrddsv7654eghdh" &&
+//                   exists(/databases/$(database)/documents/Terminals/$(terminalId)) &&
+//                   get(/databases/$(database)/documents/Terminals/$(terminalId)).data.key != null &&
+//                   get(/databases/$(database)/documents/Terminals/$(terminalId)).data.key == request.resource.data.key;
+// }
+
+    
+    
+    
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "project_info": {
+    "project_number": "871432454907",
+    "project_id": "maxordering",
+    "storage_bucket": "maxordering.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871432454907:android:53127d2a080c385d2d665e",
+        "android_client_info": {
+          "package_name": "com.example.topnosh_display"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJbH4pdeYmRtgkp08mAN6Glqr-z6Sq7dw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "871432454907-35tcql5hgufh8rb399svdhrnsgd87ufd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.topnoshPos"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871432454907:android:6a5cd1cb00303af32d665e",
+        "android_client_info": {
+          "package_name": "com.lilno.display"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJbH4pdeYmRtgkp08mAN6Glqr-z6Sq7dw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "871432454907-35tcql5hgufh8rb399svdhrnsgd87ufd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.topnoshPos"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871432454907:android:f56afbd14caa53432d665e",
+        "android_client_info": {
+          "package_name": "com.lilno.heartbeat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJbH4pdeYmRtgkp08mAN6Glqr-z6Sq7dw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "871432454907-35tcql5hgufh8rb399svdhrnsgd87ufd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.topnoshPos"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871432454907:android:c1e0288f8dbb2d432d665e",
+        "android_client_info": {
+          "package_name": "com.lilno.posanywhere"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "871432454907-5s71grd8ei8ro5hf0th3400pnjjevb2m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lilno.posanywhere",
+            "certificate_hash": "c7d2a5ce8aeb19893b55c6c14d39f5d9725de8e9"
+          }
+        },
+        {
+          "client_id": "871432454907-md6h8m4cht46lt9r5303meaclsrf44hn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lilno.posanywhere",
+            "certificate_hash": "d6cb62f24b9f5c8f7cfa7bc17cb372260ae72525"
+          }
+        },
+        {
+          "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJbH4pdeYmRtgkp08mAN6Glqr-z6Sq7dw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "871432454907-35tcql5hgufh8rb399svdhrnsgd87ufd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.topnoshPos"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871432454907:android:28fdea9cf5fc875d2d665e",
+        "android_client_info": {
+          "package_name": "com.lilno.posanywheremobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJbH4pdeYmRtgkp08mAN6Glqr-z6Sq7dw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "871432454907-7g2ml4o8kkk704cb30f2mie5ds4ln51l.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "871432454907-35tcql5hgufh8rb399svdhrnsgd87ufd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.topnoshPos"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

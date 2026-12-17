@@ -1,0 +1,6 @@
+-keep class com.google.firebase.** { *; }
+-keep class com.google.android.gms.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.lilno.heartbeat.BootReceiver { *; }
+-keep class com.lilno.heartbeat.** { *; }

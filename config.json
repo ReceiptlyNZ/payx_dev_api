@@ -1,0 +1,9 @@
+{
+  "apiKey": "YOUR_API_KEY_HERE",
+  "serialNumber": "YOUR_SERIAL_NUMBER_HERE",
+  "testSettings": {
+    "concurrentRequests": 2000,
+    "streamingDuration": 30000,
+    "requestTimeout": 10000
+  }
+}
